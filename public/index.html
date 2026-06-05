@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>She Can Foundation | Empowering Girls & Women to Lead</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="She Can Foundation empowers women and girls through education, mentorship, and leadership development. Join us in making a difference.">
+  <meta name="keywords" content="nonprofit, women empowerment, girls education, mentorship, leadership, charity">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styling -->
+  <style>
+    :root {
+      /* Palette */
+      --primary: hsl(330, 85%, 46%); /* Berry / Vibrant Pink */
+      --primary-hover: hsl(330, 85%, 38%);
+      --primary-light: hsl(330, 100%, 96%);
+      --secondary: hsl(245, 62%, 50%); /* Indigo / Trust and Strength */
+      --secondary-hover: hsl(245, 62%, 42%);
+      --dark: hsl(245, 35%, 15%);
+      --light: hsl(245, 20%, 98%);
+      --white: #ffffff;
+      --gray-light: hsl(245, 15%, 93%);
+      --gray-medium: hsl(245, 10%, 60%);
+      --gray-dark: hsl(245, 15%, 30%);
+      
+      /* Semantic colors */
+      --success: hsl(150, 75%, 38%);
+      --success-light: hsl(150, 80%, 95%);
+      --error: hsl(355, 80%, 48%);
+      --error-light: hsl(355, 90%, 96%);
+      
+      /* Layout & FX */
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 12px rgba(31, 25, 61, 0.04);
+      --shadow-md: 0 12px 36px rgba(31, 25, 61, 0.08);
+      --shadow-lg: 0 24px 60px rgba(31, 25, 61, 0.14);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Base Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--gray-dark);
+      background-color: var(--light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--dark);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    button {
+      font-family: var(--font-display);
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HEADER & NAV */
+    header {
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--gray-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--dark);
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: var(--font-display);
+      font-weight: 500;
+      color: var(--dark);
+      font-size: 16px;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .btn-cta-nav {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(220, 18, 110, 0.2);
+    }
+
+    .btn-cta-nav:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(220, 18, 110, 0.3);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 100px 0 80px 0;
+      background: radial-gradient(circle at 80% 20%, hsl(330, 100%, 97%) 0%, hsl(245, 100%, 98%) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, rgba(220, 18, 110, 0.05), rgba(77, 48, 206, 0.05));
+      border-radius: 50%;
+      top: -100px;
+      right: -100px;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(220, 18, 110, 0.1);
+    }
+
+    .hero-title {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--gray-dark);
+      margin-bottom: 40px;
+      max-width: 550px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(220, 18, 110, 0.15);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(220, 18, 110, 0.25);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--dark);
+      border: 2px solid var(--gray-light);
+      padding: 14px 34px;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--gray-light);
+      border-color: var(--gray-medium);
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Abstract shapes mimicking modern illustration */
+    .visual-blob-container {
+      position: relative;
+      width: 350px;
+      height: 350px;
+    }
+
+    .visual-blob {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation: blob-animation 12s infinite alternate ease-in-out;
+      opacity: 0.85;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .visual-card {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .visual-card-1 {
+      bottom: 20px;
+      left: -40px;
+      width: 180px;
+      animation: float-slow 4s infinite alternate ease-in-out;
+    }
+
+    .visual-card-2 {
+      top: 20px;
+      right: -20px;
+      width: 160px;
+      animation: float-slow 4s infinite alternate ease-in-out 2s;
+    }
+
+    .visual-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .visual-card-text {
+      font-size: 12px;
+      color: var(--gray-medium);
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    @keyframes blob-animation {
+      0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50% { border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%; }
+      100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    }
+
+    @keyframes float-slow {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-12px); }
+    }
+
+    /* IMPACT PILLARS SECTION */
+    .pillars {
+      padding: 100px 0;
+      background-color: var(--white);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px auto;
+    }
+
+    .section-title {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--gray-medium);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .pillar-card {
+      background-color: var(--light);
+      padding: 40px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-light);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(220, 18, 110, 0.2);
+    }
+
+    .pillar-icon-container {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pillar-card:nth-child(2) .pillar-icon-container {
+      background-color: hsl(245, 100%, 96%);
+      color: var(--secondary);
+    }
+
+    .pillar-card:nth-child(3) .pillar-icon-container {
+      background-color: hsl(45, 100%, 94%);
+      color: hsl(45, 95%, 45%);
+    }
+
+    .pillar-icon-container svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .pillar-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .pillar-desc {
+      font-size: 15px;
+      color: var(--gray-dark);
+      flex-grow: 1;
+    }
+
+    .pillar-link {
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+    }
+
+    .pillar-card:hover .pillar-link {
+      color: var(--secondary);
+    }
+
+    /* CONTACT SECTION & FORM */
+    .contact-section {
+      padding: 100px 0;
+      background: radial-gradient(circle at 10% 80%, hsl(245, 100%, 97%) 0%, var(--light) 100%);
+      border-top: 1px solid var(--gray-light);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .contact-info-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .contact-info-desc {
+      font-size: 16px;
+      color: var(--gray-dark);
+    }
+
+    .info-details {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--white);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .info-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .info-text h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .info-text p {
+      font-size: 15px;
+      color: var(--gray-medium);
+    }
+
+    /* MAP / GRAPHIC PLACEHOLDER */
+    .map-placeholder {
+      width: 100%;
+      height: 200px;
+      border-radius: var(--radius-md);
+      background-color: var(--white);
+      border: 1px solid var(--gray-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .map-placeholder-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.05;
+      background-image: radial-gradient(var(--dark) 2px, transparent 2px);
+      background-size: 24px 24px;
+    }
+
+    .map-placeholder-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .map-placeholder-content svg {
+      color: var(--primary);
+      width: 32px;
+      height: 32px;
+    }
+
+    .map-placeholder-text {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--dark);
+    }
+
+    /* FORM CARD & CARD STATE MACHINE */
+    .form-card {
+      background-color: var(--white);
+      padding: 48px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      position: relative;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .form-state {
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+      width: 100%;
+    }
+
+    /* Form Container Transitions */
+    .form-state.hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .form-state.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    /* Floating Labels Styling */
+    .form-control {
+      width: 100%;
+      padding: 16px;
+      border: 2.5px solid var(--gray-light);
+      background-color: var(--light);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--dark);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      background-color: var(--white);
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 4px rgba(77, 48, 206, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-label {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      font-size: 15px;
+      color: var(--gray-medium);
+      transition: var(--transition);
+      pointer-events: none;
+      transform-origin: 0 0;
+      font-weight: 500;
+    }
+
+    /* Floating label animations */
+    .form-control:focus ~ .form-label,
+    .form-control:not(:placeholder-shown) ~ .form-label {
+      transform: translateY(-26px) scale(0.85);
+      color: var(--secondary);
+      font-weight: 600;
+      background-color: var(--white);
+      padding: 0 6px;
+      left: 10px;
+    }
+
+    /* Input Validation Borders */
+    .form-control.is-invalid {
+      border-color: var(--error);
+      background-color: var(--error-light);
+    }
+
+    .form-control.is-invalid:focus {
+      box-shadow: 0 0 0 4px rgba(235, 15, 45, 0.1);
+    }
+
+    .form-control.is-valid {
+      border-color: var(--success);
+      background-color: var(--success-light);
+    }
+
+    /* Inline Validation Messages */
+    .invalid-feedback {
+      display: none;
+      color: var(--error);
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 6px;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-control.is-invalid ~ .invalid-feedback {
+      display: flex;
+    }
+
+    /* Submit Button with Loading Indicator */
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(220, 18, 110, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(220, 18, 110, 0.3);
+    }
+
+    .btn-submit:disabled {
+      background: var(--gray-medium);
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Spinner */
+    .spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--white);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* SUCCESS CARD VIEW */
+    .success-view {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .success-icon-container {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background-color: var(--success-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .success-icon-container svg {
+      width: 48px;
+      height: 48px;
+      color: var(--success);
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: draw-check 0.6s ease-in-out forwards 0.2s;
+    }
+
+    @keyframes draw-check {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .success-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .success-text {
+      color: var(--gray-dark);
+      font-size: 16px;
+      max-width: 320px;
+    }
+
+    .btn-reset {
+      margin-top: 12px;
+      background-color: var(--light);
+      color: var(--secondary);
+      border: 2px solid var(--gray-light);
+      padding: 12px 28px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .btn-reset:hover {
+      background-color: var(--gray-light);
+      color: var(--secondary-hover);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--dark);
+      color: var(--white);
+      padding: 60px 0 30px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      gap: 60px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-brand .logo {
+      color: var(--white);
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--gray-medium);
+      max-width: 300px;
+    }
+
+    .footer-links-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-link a {
+      font-size: 14px;
+      color: var(--gray-medium);
+    }
+
+    .footer-link a:hover {
+      color: var(--primary);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+      color: var(--gray-medium);
+    }
+
+    .admin-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gray-medium);
+      font-weight: 500;
+    }
+
+    .admin-link:hover {
+      color: var(--primary);
+    }
+
+    .admin-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* RESPONSIVE MEDIA QUERIES */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        gap: 40px;
+      }
+      .hero-title {
+        font-size: 44px;
+      }
+      .contact-grid {
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+      }
+      .hero-content {
+        margin: 0 auto;
+      }
+      .hero-subtitle {
+        margin: 0 auto 30px auto;
+      }
+      .hero-ctas {
+        justify-content: center;
+      }
+      .hero-visual {
+        order: -1; /* Place visual above text on mobile */
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-menu {
+        display: none; /* In a real project we would use a drawer menu, but for simplicity of a single page we keep header simple */
+      }
+      .hero {
+        padding: 60px 0;
+      }
+      .hero-title {
+        font-size: 36px;
+      }
+      .form-card {
+        padding: 30px 24px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo" id="headerLogo">
+        <div class="logo-icon">S</div>
+        <span>She Can</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#programs" class="nav-link">Programs</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn-cta-nav">Get Involved</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">Empowering Next-Gen Leaders</div>
+          <h1 class="hero-title">Building a World Where <span>Every Girl Can</span> Lead</h1>
+          <p class="hero-subtitle">She Can Foundation creates path-breaking education, mentorship pathways, and advocacy networks that unlock the full potential of girls and women worldwide.</p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn-primary">Connect With Us</a>
+            <a href="#programs" class="btn-outline">Explore Programs</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-blob-container">
+            <div class="visual-blob"></div>
+            <div class="visual-card visual-card-1">
+              <span class="stat-number">15,000+</span>
+              <span class="visual-card-title">Girls Mentored</span>
+              <span class="visual-card-text">Across 12 Countries</span>
+            </div>
+            <div class="visual-card visual-card-2">
+              <span class="stat-number">94%</span>
+              <span class="visual-card-title">College Placement</span>
+              <span class="visual-card-text">From our academies</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT PILLARS (PROGRAMS) -->
+    <section class="pillars" id="programs">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Our Pillars of Impact</h2>
+          <p class="section-subtitle">We deploy targeted initiatives addressing the systematic barriers facing young women globally.</p>
+        </div>
+        <div class="pillars-grid">
+          <!-- Pillar 1 -->
+          <div class="pillar-card">
+            <div class="pillar-icon-container">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+              </svg>
+            </div>
+            <h3 class="pillar-title">STEM Education</h3>
+            <p class="pillar-desc">Opening classrooms and digital academies for future coders, engineers, and scientists by providing laptops, resources, and expert-led tuition.</p>
+            <a href="#contact" class="pillar-link">Learn more <span>&rarr;</span></a>
+          </div>
+          <!-- Pillar 2 -->
+          <div class="pillar-card">
+            <div class="pillar-icon-container">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+              </svg>
+            </div>
+            <h3 class="pillar-title">1-on-1 Mentorship</h3>
+            <p class="pillar-desc">Connecting girls with leading female professionals worldwide for active guidance, project development, and university application advisory.</p>
+            <a href="#contact" class="pillar-link">Learn more <span>&rarr;</span></a>
+          </div>
+          <!-- Pillar 3 -->
+          <div class="pillar-card">
+            <div class="pillar-icon-container">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.504-1.125-1.125-1.125h-.225a1.125 1.125 0 00-1.125 1.125V18.75m9-7.5V5.25a2.25 2.25 0 00-2.25-2.25H9A2.25 2.25 0 006.75 5.25V11.25m9-7.5v1.5a2.25 2.25 0 01-2.25 2.25h-3a2.25 2.25 0 01-2.25-2.25v-1.5m0 9v-3.375c0-.621.504-1.125 1.125-1.125h.225c.621 0 1.125.504 1.125 1.125V14.25m-3 0h3m-9 0h3m-9 9h18" />
+              </svg>
+            </div>
+            <h3 class="pillar-title">Leadership Labs</h3>
+            <p class="pillar-desc">Running summer advocacy cohorts to hone public speaking, community project planning, policy-making proposals, and entrepreneurship.</p>
+            <a href="#contact" class="pillar-link">Learn more <span>&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <!-- Contact details -->
+        <div class="contact-info">
+          <div>
+            <h2 class="contact-info-title">Let's Connect</h2>
+            <p class="contact-info-desc">Have questions about our programs, partnership models, or volunteering? Reach out and we'll reply within 24 hours.</p>
+          </div>
+          <div class="info-details">
+            <!-- Mail -->
+            <div class="info-item">
+              <div class="info-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+              </div>
+              <div class="info-text">
+                <h4>General Queries</h4>
+                <p>hello@shecanfoundation.org</p>
+              </div>
+            </div>
+            <!-- Address -->
+            <div class="info-item">
+              <div class="info-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+              <div class="info-text">
+                <h4>Headquarters</h4>
+                <p>120 Empowerment Avenue, San Francisco, CA 94103</p>
+              </div>
+            </div>
+          </div>
+          <!-- Decorative Map placeholder -->
+          <div class="map-placeholder">
+            <div class="map-placeholder-bg"></div>
+            <div class="map-placeholder-content">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75h15m-15 0H3.75a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 003.75 21.75h12a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0015.75 4.5H9zm0 0V3m0 0c0-.414.336-.75.75-.75h3.5a.75.75 0 01.75.75v.75H9z" />
+              </svg>
+              <div class="map-placeholder-text">Interactive Map (120 Empowerment Ave)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM CARD -->
+        <div class="form-card">
+          
+          <!-- STATE 1: INITIAL FORM VIEW -->
+          <div id="formStateView" class="form-state active">
+            <form id="contactForm" novalidate>
+              
+              <!-- Name Input -->
+              <div class="form-group">
+                <input type="text" id="name" name="name" class="form-control" placeholder=" " required autocomplete="name">
+                <label for="name" class="form-label">Full Name</label>
+                <div class="invalid-feedback" id="nameError">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  <span>Please enter your name.</span>
+                </div>
+              </div>
+
+              <!-- Email Input -->
+              <div class="form-group">
+                <input type="email" id="email" name="email" class="form-control" placeholder=" " required autocomplete="email">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="invalid-feedback" id="emailError">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  <span>Please enter a valid email address.</span>
+                </div>
+              </div>
+
+              <!-- Message Input -->
+              <div class="form-group">
+                <textarea id="message" name="message" class="form-control" placeholder=" " required></textarea>
+                <label for="message" class="form-label">Your Message</label>
+                <div class="invalid-feedback" id="messageError">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  <span>Please write your message.</span>
+                </div>
+              </div>
+
+              <!-- Submit button -->
+              <button type="submit" id="submitBtn" class="btn-submit">
+                <span>Send Message</span>
+                <span class="spinner" id="btnSpinner"></span>
+              </button>
+
+            </form>
+          </div>
+
+          <!-- STATE 2: SUCCESS VIEW -->
+          <div id="successStateView" class="form-state success-view hidden">
+            <div class="success-icon-container">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <h3 class="success-title">Thank You!</h3>
+            <p class="success-text">Form Submitted Successfully. Our team will review your message and reach out shortly.</p>
+            <button type="button" id="resetBtn" class="btn-reset">Send Another Message</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">S</div>
+            <span>She Can</span>
+          </div>
+          <p>Inspiring young girls to become future leaders, change-makers, and visionaries. She Can Foundation is a registered 501(c)(3) nonprofit.</p>
+        </div>
+        <div>
+          <h4 class="footer-links-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li class="footer-link"><a href="#">Home</a></li>
+            <li class="footer-link"><a href="#programs">Programs</a></li>
+            <li class="footer-link"><a href="#contact">Contact Form</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-links-title">Follow Us</h4>
+          <p style="font-size: 14px; color: var(--gray-medium); margin-bottom: 16px;">Stay updated on our advocacy programs and workshops.</p>
+          <div style="display: flex; gap: 12px;">
+            <!-- Simple SVG icons placeholder representing social links -->
+            <span style="color: var(--gray-medium)">@SheCanFoundation</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 She Can Foundation. All rights reserved.</p>
+        <a href="/admin.html" class="admin-link" id="adminPortalLink">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          Admin Portal
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Javascript Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // DOM Elements
+      const contactForm = document.getElementById('contactForm');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const messageInput = document.getElementById('message');
+      
+      const formStateView = document.getElementById('formStateView');
+      const successStateView = document.getElementById('successStateView');
+      const submitBtn = document.getElementById('submitBtn');
+      const btnSpinner = document.getElementById('btnSpinner');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const messageError = document.getElementById('messageError');
+
+      // Validation Utilities
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function validateName() {
+        const val = nameInput.value.trim();
+        if (val === '') {
+          setError(nameInput, nameError, 'Name is required.');
+          return false;
+        }
+        setValid(nameInput, nameError);
+        return true;
+      }
+
+      function validateEmail() {
+        const val = emailInput.value.trim();
+        if (val === '') {
+          setError(emailInput, emailError, 'Email address is required.');
+          return false;
+        }
+        if (!emailRegex.test(val)) {
+          setError(emailInput, emailError, 'Please enter a valid email address.');
+          return false;
+        }
+        setValid(emailInput, emailError);
+        return true;
+      }
+
+      function validateMessage() {
+        const val = messageInput.value.trim();
+        if (val === '') {
+          setError(messageInput, messageError, 'Message is required.');
+          return false;
+        }
+        setValid(messageInput, messageError);
+        return true;
+      }
+
+      function setError(input, errorElement, msg) {
+        input.classList.remove('is-valid');
+        input.classList.add('is-invalid');
+        errorElement.querySelector('span').textContent = msg;
+      }
+
+      function setValid(input, errorElement) {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+      }
+
+      // Add Real-time blur event listeners
+      nameInput.addEventListener('blur', validateName);
+      emailInput.addEventListener('blur', validateEmail);
+      messageInput.addEventListener('blur', validateMessage);
+
+      // Input clear validation border on keypress
+      nameInput.addEventListener('input', () => {
+        if (nameInput.value.trim() !== '') {
+          nameInput.classList.remove('is-invalid');
+        }
+      });
+      emailInput.addEventListener('input', () => {
+        if (emailInput.value.trim() !== '') {
+          emailInput.classList.remove('is-invalid');
+        }
+      });
+      messageInput.addEventListener('input', () => {
+        if (messageInput.value.trim() !== '') {
+          messageInput.classList.remove('is-invalid');
+        }
+      });
+
+      // Submit Form Handler
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Perform validation check
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isMessageValid = validateMessage();
+
+        if (!isNameValid || !isEmailValid || !isMessageValid) {
+          // Focus first invalid element
+          if (!isNameValid) nameInput.focus();
+          else if (!isEmailValid) emailInput.focus();
+          else if (!isMessageValid) messageInput.focus();
+          return;
+        }
+
+        // Set Loading State
+        submitBtn.disabled = true;
+        btnSpinner.style.display = 'inline-block';
+        submitBtn.querySelector('span').textContent = 'Sending...';
+
+        const payload = {
+          name: nameInput.value.trim(),
+          email: emailInput.value.trim(),
+          message: messageInput.value.trim()
+        };
+
+        try {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            // Transition to Success State
+            formStateView.classList.remove('active');
+            formStateView.classList.add('hidden');
+            
+            successStateView.classList.remove('hidden');
+            successStateView.classList.add('active');
+          } else {
+            // Handle validation errors from server
+            if (result.fields) {
+              if (result.fields.name) setError(nameInput, nameError, result.fields.name);
+              if (result.fields.email) setError(emailInput, emailError, result.fields.email);
+              if (result.fields.message) setError(messageInput, messageError, result.fields.message);
+            } else {
+              alert(result.error || 'An error occurred. Please try again.');
+            }
+          }
+        } catch (error) {
+          console.error('Submission error:', error);
+          alert('Network error. Failed to send message. Please ensure backend is running.');
+        } finally {
+          // Reset button text & spinner
+          submitBtn.disabled = false;
+          btnSpinner.style.display = 'none';
+          submitBtn.querySelector('span').textContent = 'Send Message';
+        }
+      });
+
+      // Reset Button Handler
+      resetBtn.addEventListener('click', () => {
+        // Clear input values
+        contactForm.reset();
+
+        // Clear validation styles
+        nameInput.classList.remove('is-valid', 'is-invalid');
+        emailInput.classList.remove('is-valid', 'is-invalid');
+        messageInput.classList.remove('is-valid', 'is-invalid');
+
+        // Transition back to Form View
+        successStateView.classList.remove('active');
+        successStateView.classList.add('hidden');
+
+        formStateView.classList.remove('hidden');
+        formStateView.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

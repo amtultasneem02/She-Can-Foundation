@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | She Can Foundation</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Palette */
+      --primary: hsl(330, 85%, 46%);
+      --primary-hover: hsl(330, 85%, 38%);
+      --primary-light: hsl(330, 100%, 96%);
+      --secondary: hsl(245, 62%, 50%);
+      --secondary-hover: hsl(245, 62%, 42%);
+      --dark: hsl(245, 35%, 15%);
+      --light: hsl(245, 20%, 98%);
+      --white: #ffffff;
+      --gray-light: hsl(245, 15%, 93%);
+      --gray-medium: hsl(245, 10%, 60%);
+      --gray-dark: hsl(245, 15%, 30%);
+      
+      /* Semantic */
+      --success: hsl(150, 75%, 38%);
+      --success-light: hsl(150, 80%, 95%);
+      --error: hsl(355, 80%, 48%);
+      --error-light: hsl(355, 90%, 96%);
+      
+      /* Layout */
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 12px rgba(31, 25, 61, 0.04);
+      --shadow-md: 0 12px 36px rgba(31, 25, 61, 0.08);
+      --shadow-lg: 0 24px 60px rgba(31, 25, 61, 0.14);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--gray-dark);
+      background-color: var(--light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    button {
+      font-family: var(--font-display);
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* SCREEN VIEWS STATE MACHINE */
+    .view-state {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .view-state.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* 1. LOGIN SCREEN */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 10% 20%, hsl(330, 100%, 96%) 0%, hsl(245, 100%, 97%) 100%);
+      padding: 24px;
+    }
+
+    .login-card {
+      background-color: var(--white);
+      padding: 48px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+    }
+
+    .login-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .login-logo span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .login-subtitle {
+      font-size: 15px;
+      color: var(--gray-medium);
+      margin-bottom: 36px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--gray-light);
+      background-color: var(--light);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--dark);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      background-color: var(--white);
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 4px rgba(77, 48, 206, 0.1);
+    }
+
+    .btn-login {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(220, 18, 110, 0.15);
+      margin-top: 10px;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(220, 18, 110, 0.25);
+    }
+
+    .btn-login:disabled {
+      background: var(--gray-medium);
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .login-error {
+      background-color: var(--error-light);
+      color: var(--error);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+      border: 1px solid rgba(235, 15, 45, 0.1);
+    }
+
+    /* 2. DASHBOARD VIEW */
+    .dashboard-header {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--gray-light);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .dashboard-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .dashboard-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dashboard-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .badge-portal {
+      font-size: 12px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      border: 1px solid rgba(220, 18, 110, 0.1);
+    }
+
+    .btn-logout {
+      background-color: transparent;
+      color: var(--gray-dark);
+      border: 1px solid var(--gray-light);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .btn-logout:hover {
+      background-color: var(--error-light);
+      color: var(--error);
+      border-color: rgba(235, 15, 45, 0.2);
+    }
+
+    /* DASHBOARD CONTENT */
+    .dashboard-main {
+      padding: 40px 0;
+    }
+
+    .dashboard-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-export {
+      background-color: var(--white);
+      color: var(--secondary);
+      border: 1px solid var(--gray-light);
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-export:hover {
+      background-color: var(--gray-light);
+      transform: translateY(-1px);
+    }
+
+    /* STAT CARDS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background-color: var(--white);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-light);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .stat-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background-color: hsl(245, 100%, 96%);
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-card:nth-child(2) .stat-icon {
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .stat-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .stat-info h4 {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-medium);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1;
+    }
+
+    /* SUBMISSIONS CONTAINER */
+    .submissions-section {
+      background-color: var(--white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-light);
+      padding: 30px;
+    }
+
+    .section-title-box {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    /* Loading Spinner for data */
+    .loader-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 0;
+      gap: 16px;
+    }
+
+    .loader {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--gray-light);
+      border-radius: 50%;
+      border-top-color: var(--secondary);
+      animation: spin 1s linear infinite;
+    }
+
+    .loader-text {
+      font-size: 14px;
+      color: var(--gray-medium);
+      font-weight: 500;
+    }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 60px 24px;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .empty-state svg {
+      width: 48px;
+      height: 48px;
+      color: var(--gray-medium);
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* MESSAGE LIST CARD SYSTEM */
+    .message-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .message-card {
+      background-color: var(--light);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+      gap: 20px;
+      position: relative;
+    }
+
+    .message-card:hover {
+      box-shadow: var(--shadow-sm);
+      border-color: var(--gray-medium);
+    }
+
+    /* Unread highlighting styling */
+    .message-card.unread {
+      background-color: var(--white);
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .message-card-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-grow: 1;
+      min-width: 0; /* allows text truncation */
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-light), hsl(245, 100%, 95%));
+      color: var(--secondary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .message-card.unread .avatar {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+    }
+
+    .message-meta {
+      min-width: 0;
+      flex-grow: 1;
+    }
+
+    .message-sender {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .sender-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .sender-email {
+      font-size: 14px;
+      color: var(--gray-medium);
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .message-preview {
+      font-size: 14px;
+      color: var(--gray-dark);
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+      max-width: 500px;
+    }
+
+    .message-card.unread .message-preview {
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .message-timestamp {
+      font-size: 12px;
+      color: var(--gray-medium);
+      margin-top: 4px;
+    }
+
+    /* Actions Panel */
+    .message-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background-color: var(--white);
+      border: 1px solid var(--gray-light);
+      color: var(--gray-dark);
+    }
+
+    .btn-icon:hover {
+      background-color: var(--gray-light);
+    }
+
+    .btn-icon.btn-delete:hover {
+      background-color: var(--error-light);
+      color: var(--error);
+      border-color: rgba(235, 15, 45, 0.2);
+    }
+
+    .btn-icon.btn-read:hover {
+      background-color: var(--success-light);
+      color: var(--success);
+      border-color: rgba(60, 179, 113, 0.2);
+    }
+
+    .btn-view {
+      background-color: var(--secondary);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      height: 38px;
+    }
+
+    .btn-view:hover {
+      background-color: var(--secondary-hover);
+    }
+
+    /* Badge indicators */
+    .badge-unread {
+      font-size: 11px;
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* 3. MODAL OVERLAY */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(31, 25, 61, 0.4);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 150;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background-color: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 600px;
+      animation: modal-open 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      overflow: hidden;
+    }
+
+    @keyframes modal-open {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--gray-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .modal-header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-close-modal {
+      background-color: transparent;
+      color: var(--gray-medium);
+      padding: 6px;
+      border-radius: 50%;
+    }
+
+    .btn-close-modal:hover {
+      background-color: var(--gray-light);
+      color: var(--dark);
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-body-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .modal-meta-item h5 {
+      font-weight: 600;
+      color: var(--gray-medium);
+      margin-bottom: 2px;
+    }
+
+    .modal-meta-item p {
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .modal-message-box {
+      background-color: var(--light);
+      border: 1px solid var(--gray-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      font-size: 15px;
+      white-space: pre-wrap; /* Preserve newlines */
+      max-height: 250px;
+      overflow-y: auto;
+      color: var(--gray-dark);
+      line-height: 1.6;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      background-color: var(--light);
+      border-top: 1px solid var(--gray-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .message-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .message-actions {
+        width: 100%;
+        justify-content: flex-end;
+        padding-top: 12px;
+        border-top: 1px solid var(--gray-light);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VIEW 1: LOGIN VIEW -->
+  <div id="loginScreen" class="view-state login-screen active">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-logo-icon">S</div>
+        <span>She Can</span>
+      </div>
+      <p class="login-subtitle">Administrator Portal Login</p>
+      
+      <div class="login-error" id="loginErrorMsg">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <span>Invalid credentials.</span>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" id="username" class="form-control" placeholder="e.g. admin" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn-login">Log In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW 2: DASHBOARD VIEW -->
+  <div id="dashboardScreen" class="view-state">
+    
+    <!-- Navbar -->
+    <header class="dashboard-header">
+      <div class="container dashboard-nav">
+        <div class="dashboard-brand">
+          <a href="/" class="login-logo" style="margin: 0; font-size: 22px;">
+            <div class="login-logo-icon" style="width:30px; height:30px; font-size:15px;">S</div>
+            <span>She Can</span>
+          </a>
+          <span class="badge-portal">Admin Portal</span>
+        </div>
+        <button id="logoutBtn" class="btn-logout">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <div class="container">
+        
+        <!-- Title & Action Bar -->
+        <div class="dashboard-title-bar">
+          <div>
+            <h2 style="font-size: 28px;">Form Submissions</h2>
+            <p style="font-size: 14px; color: var(--gray-medium);">Manage messages sent from the landing page contact form.</p>
+          </div>
+          <button id="exportCsvBtn" class="btn-export">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+            Export to CSV
+          </button>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <!-- Stat 1 -->
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0a2 2 0 01-2 2H6a2 2 0 01-2-2m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" /></svg>
+            </div>
+            <div class="stat-info">
+              <h4>Total Submissions</h4>
+              <div class="stat-value" id="totalCount">0</div>
+            </div>
+          </div>
+          <!-- Stat 2 -->
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            </div>
+            <div class="stat-info">
+              <h4>Unread Messages</h4>
+              <div class="stat-value" id="unreadCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submissions List -->
+        <div class="submissions-section">
+          <div class="section-title-box">Inbox Messages</div>
+          
+          <!-- Loader -->
+          <div class="loader-container" id="messagesLoader">
+            <div class="loader"></div>
+            <div class="loader-text">Fetching submissions...</div>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="messagesEmpty">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13.5l3 3 6-6M9 21h6a2.25 2.25 0 002.25-2.25V18M9 21a2.25 2.25 0 01-2.25-2.25V18m12-6.75h.008v.008H19V11.25zM12 3v11.25m-6.75-6h13.5" /></svg>
+            <h3>No Messages Yet</h3>
+            <p style="color: var(--gray-medium); font-size: 14px;">Submissions from the landing page form will show up here.</p>
+          </div>
+
+          <!-- List -->
+          <div class="message-list" id="messagesList" style="display: none;">
+            <!-- Dynamically populated -->
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- VIEW 3: MESSAGE DETAIL MODAL -->
+  <div class="modal-overlay" id="messageModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="avatar" id="modalAvatar">?</div>
+          <div>
+            <h3 id="modalName" style="font-size: 20px;">Sender Name</h3>
+            <p id="modalEmail" style="font-size: 14px; color: var(--gray-medium);">sender@email.com</p>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="modalCloseBtn">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-meta">
+          <div class="modal-meta-item">
+            <h5>Received Date</h5>
+            <p id="modalDate">June 5, 2026</p>
+          </div>
+          <div class="modal-meta-item">
+            <h5>Status</h5>
+            <p id="modalStatus">Unread</p>
+          </div>
+        </div>
+        <div>
+          <h5 style="font-weight:600; color:var(--gray-medium); margin-bottom:8px; font-size:14px;">Message Body</h5>
+          <div class="modal-message-box" id="modalMessage">
+            Message text goes here...
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modalToggleReadBtn" class="btn-export" style="box-shadow: none;">Mark as Read</button>
+        <button id="modalDeleteBtn" class="btn-logout" style="background-color: var(--error-light); color: var(--error); border-color: transparent;">Delete Message</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Global submissions state
+      let activeSubmissions = [];
+      let currentSelectedSubmission = null;
+
+      // DOM Elements
+      const loginScreen = document.getElementById('loginScreen');
+      const dashboardScreen = document.getElementById('dashboardScreen');
+      const loginForm = document.getElementById('loginForm');
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+      const loginErrorMsg = document.getElementById('loginErrorMsg');
+      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+      const logoutBtn = document.getElementById('logoutBtn');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      const totalCountEl = document.getElementById('totalCount');
+      const unreadCountEl = document.getElementById('unreadCount');
+      
+      const messagesLoader = document.getElementById('messagesLoader');
+      const messagesEmpty = document.getElementById('messagesEmpty');
+      const messagesList = document.getElementById('messagesList');
+
+      // Modal Elements
+      const messageModal = document.getElementById('messageModal');
+      const modalAvatar = document.getElementById('modalAvatar');
+      const modalName = document.getElementById('modalName');
+      const modalEmail = document.getElementById('modalEmail');
+      const modalDate = document.getElementById('modalDate');
+      const modalStatus = document.getElementById('modalStatus');
+      const modalMessage = document.getElementById('modalMessage');
+      const modalToggleReadBtn = document.getElementById('modalToggleReadBtn');
+      const modalDeleteBtn = document.getElementById('modalDeleteBtn');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      // 1. App Authentication Check on startup
+      async function checkAuth() {
+        try {
+          const response = await fetch('/api/admin/status');
+          const data = await response.json();
+          if (data.authenticated) {
+            showDashboard();
+          } else {
+            showLogin();
+          }
+        } catch (e) {
+          showLogin();
+        }
+      }
+
+      function showLogin() {
+        dashboardScreen.classList.remove('active');
+        dashboardScreen.style.display = 'none';
+        loginScreen.style.display = 'flex';
+        setTimeout(() => loginScreen.classList.add('active'), 50);
+      }
+
+      function showDashboard() {
+        loginScreen.classList.remove('active');
+        loginScreen.style.display = 'none';
+        dashboardScreen.style.display = 'block';
+        setTimeout(() => dashboardScreen.classList.add('active'), 50);
+        fetchMessages();
+      }
+
+      // Handle Login Submit
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginErrorMsg.style.display = 'none';
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.textContent = 'Logging in...';
+
+        const payload = {
+          username: usernameInput.value,
+          password: passwordInput.value
+        };
+
+        try {
+          const response = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            showDashboard();
+            loginForm.reset();
+          } else {
+            loginErrorMsg.style.display = 'flex';
+            loginErrorMsg.querySelector('span').textContent = result.error || 'Login failed.';
+          }
+        } catch (err) {
+          loginErrorMsg.style.display = 'flex';
+          loginErrorMsg.querySelector('span').textContent = 'Network error. Please try again.';
+        } finally {
+          loginSubmitBtn.disabled = false;
+          loginSubmitBtn.textContent = 'Log In';
+        }
+      });
+
+      // Handle Logout
+      logoutBtn.addEventListener('click', async () => {
+        try {
+          await fetch('/api/admin/logout', { method: 'POST' });
+          showLogin();
+        } catch (err) {
+          alert('Failed to log out.');
+        }
+      });
+
+      // Fetch Submissions
+      async function fetchMessages() {
+        messagesLoader.style.display = 'flex';
+        messagesEmpty.style.display = 'none';
+        messagesList.style.display = 'none';
+
+        try {
+          const response = await fetch('/api/admin/messages');
+          
+          if (response.status === 401) {
+            showLogin();
+            return;
+          }
+
+          const result = await response.json();
+          if (response.ok && result.success) {
+            activeSubmissions = result.data;
+            renderMessages();
+          } else {
+            alert('Failed to retrieve messages.');
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Connection error while fetching messages.');
+        } finally {
+          messagesLoader.style.display = 'none';
+        }
+      }
+
+      // Render Messages list
+      function renderMessages() {
+        messagesList.innerHTML = '';
+        
+        // Count Stats
+        const total = activeSubmissions.length;
+        const unread = activeSubmissions.filter(s => s.status === 'unread').length;
+        
+        totalCountEl.textContent = total;
+        unreadCountEl.textContent = unread;
+
+        if (total === 0) {
+          messagesEmpty.style.display = 'flex';
+          messagesList.style.display = 'none';
+          return;
+        }
+
+        messagesEmpty.style.display = 'none';
+        messagesList.style.display = 'flex';
+
+        activeSubmissions.forEach(sub => {
+          const card = document.createElement('div');
+          card.className = `message-card ${sub.status === 'unread' ? 'unread' : ''}`;
+          card.id = `sub-card-${sub.id}`;
+          
+          const initial = sub.name ? sub.name.charAt(0).toUpperCase() : '?';
+          const cleanDate = new Date(sub.createdAt).toLocaleString(undefined, {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+          });
+
+          card.innerHTML = `
+            <div class="message-card-left">
+              <div class="avatar">${initial}</div>
+              <div class="message-meta">
+                <div class="message-sender">
+                  <span class="sender-name">${escapeHtml(sub.name)}</span>
+                  <span class="sender-email">&lt;${escapeHtml(sub.email)}&gt;</span>
+                  ${sub.status === 'unread' ? '<span class="badge-unread">Unread</span>' : ''}
+                </div>
+                <div class="message-preview">${escapeHtml(sub.message)}</div>
+                <div class="message-timestamp">${cleanDate}</div>
+              </div>
+            </div>
+            <div class="message-actions">
+              <button class="btn-icon btn-read" data-id="${sub.id}" title="${sub.status === 'unread' ? 'Mark as Read' : 'Mark as Unread'}">
+                ${sub.status === 'unread' ? 
+                  `<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>` :
+                  `<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>`
+                }
+              </button>
+              <button class="btn-icon btn-delete" data-id="${sub.id}" title="Delete Message">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
+              </button>
+              <button class="btn-view" data-id="${sub.id}">View</button>
+            </div>
+          `;
+          
+          messagesList.appendChild(card);
+        });
+
+        // Add event listeners to card actions
+        document.querySelectorAll('.btn-read').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-id');
+            const sub = activeSubmissions.find(s => s.id === id);
+            toggleReadStatus(id, sub.status === 'unread');
+          });
+        });
+
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-id');
+            deleteMessage(id);
+          });
+        });
+
+        document.querySelectorAll('.btn-view').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = btn.getAttribute('data-id');
+            const sub = activeSubmissions.find(s => s.id === id);
+            openModal(sub);
+          });
+        });
+      }
+
+      // Toggle Read Status API call
+      async function toggleReadStatus(id, newReadState) {
+        try {
+          const response = await fetch(`/api/admin/messages/${id}/read`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ isRead: newReadState })
+          });
+
+          if (response.ok) {
+            const sub = activeSubmissions.find(s => s.id === id);
+            if (sub) {
+              sub.status = newReadState ? 'read' : 'unread';
+              renderMessages();
+              
+              // If modal is open for this message, update modal details
+              if (currentSelectedSubmission && currentSelectedSubmission.id === id) {
+                updateModalDetails(sub);
+              }
+            }
+          } else {
+            alert('Failed to update status.');
+          }
+        } catch (e) {
+          alert('Network error updating message status.');
+        }
+      }
+
+      // Delete Submission API call
+      async function deleteMessage(id) {
+        if (!confirm('Are you sure you want to permanently delete this submission?')) return;
+        
+        try {
+          const response = await fetch(`/api/admin/messages/${id}`, {
+            method: 'DELETE'
+          });
+
+          if (response.ok) {
+            activeSubmissions = activeSubmissions.filter(s => s.id !== id);
+            renderMessages();
+            closeModal();
+          } else {
+            alert('Failed to delete message.');
+          }
+        } catch (e) {
+          alert('Network error deleting message.');
+        }
+      }
+
+      // Modal management
+      function openModal(sub) {
+        currentSelectedSubmission = sub;
+        updateModalDetails(sub);
+        
+        // Open Modal view
+        messageModal.style.display = 'flex';
+
+        // Auto mark as read on open if unread
+        if (sub.status === 'unread') {
+          toggleReadStatus(sub.id, true);
+        }
+      }
+
+      function updateModalDetails(sub) {
+        modalAvatar.textContent = sub.name ? sub.name.charAt(0).toUpperCase() : '?';
+        modalName.textContent = sub.name;
+        modalEmail.textContent = sub.email;
+        modalDate.textContent = new Date(sub.createdAt).toLocaleString(undefined, {
+          dateStyle: 'long',
+          timeStyle: 'short'
+        });
+        
+        // Status indicator
+        modalStatus.textContent = sub.status === 'unread' ? 'Unread' : 'Read';
+        modalStatus.className = sub.status === 'unread' ? 'badge-unread' : 'badge-portal';
+        
+        modalMessage.textContent = sub.message;
+
+        // Toggle Read Button configuration
+        if (sub.status === 'unread') {
+          modalToggleReadBtn.textContent = 'Mark as Read';
+        } else {
+          modalToggleReadBtn.textContent = 'Mark as Unread';
+        }
+      }
+
+      function closeModal() {
+        messageModal.style.display = 'none';
+        currentSelectedSubmission = null;
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      messageModal.addEventListener('click', (e) => {
+        if (e.target === messageModal) closeModal();
+      });
+
+      modalToggleReadBtn.addEventListener('click', () => {
+        if (currentSelectedSubmission) {
+          toggleReadStatus(currentSelectedSubmission.id, currentSelectedSubmission.status === 'unread');
+        }
+      });
+
+      modalDeleteBtn.addEventListener('click', () => {
+        if (currentSelectedSubmission) {
+          deleteMessage(currentSelectedSubmission.id);
+        }
+      });
+
+      // Export CSV Logic
+      exportCsvBtn.addEventListener('click', () => {
+        if (activeSubmissions.length === 0) {
+          alert('No messages to export.');
+          return;
+        }
+
+        const headers = ['Message ID', 'Sender Name', 'Sender Email', 'Message Content', 'Created At', 'Read Status'];
+        const rows = activeSubmissions.map(s => [
+          s.id,
+          s.name,
+          s.email,
+          s.message,
+          s.createdAt,
+          s.status
+        ]);
+
+        // Wrap cells in quotes and escape quotes inside text
+        const escapeCsvCell = (val) => {
+          if (val === null || val === undefined) return '';
+          let text = String(val);
+          // Escape quotes
+          text = text.replace(/"/g, '""');
+          return `"${text}"`;
+        };
+
+        const csvString = [
+          headers.map(escapeCsvCell).join(','),
+          ...rows.map(row => row.map(escapeCsvCell).join(','))
+        ].join('\r\n');
+
+        // Download trigger
+        const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        
+        link.setAttribute("href", url);
+        link.setAttribute("download", `she_can_submissions_${new Date().toISOString().split('T')[0]}.csv`);
+        link.style.visibility = 'hidden';
+        
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+
+      // HTML Escaping Utility
+      function escapeHtml(unsafe) {
+        if (!unsafe) return '';
+        return unsafe
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      // Initial check on load
+      checkAuth();
+    });
+  </script>
+</body>
+</html>

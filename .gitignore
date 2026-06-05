@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Local database file (contains form submissions and credentials)
+db.json
+
+# OS files
+.DS_Store
+Thumbs.db
